@@ -2,7 +2,7 @@
 
 A cartoon 3D game for the browser. You land on an island and have 60 seconds to look around. Go close to things to collect clues, then choose: **stay** or **run**.
 
-- 34 islands, each with its own look and two animated endings
+- 44 islands, each with its own look and two animated endings
 - Things to touch, open and knock on, and a clue notebook
 - 3 hearts: a wrong choice costs one
 - Works on phones (joystick) and computers (W A S D or arrow keys)
