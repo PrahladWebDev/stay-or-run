@@ -46,3 +46,8 @@ export const ding=()=>{tone(1568,1560,1.1,.2,'sine');tone(3136,3120,.6,.06,'sine
 export const horn=()=>{for(const f of[146,185,220])tone(f,f*.99,1.5,.16,'sawtooth',0,700)};
 export const clue=()=>{tone(740,740,.12,.1,'triangle');tone(988,988,.2,.1,'triangle',.1)};
 export const crunch=()=>{snap();for(let i=0;i<7;i++)hiss(.05,.45,2600-i*200,700,'bandpass',.08+i*.055);tone(58,30,.9,.6,'sine',.05)};
+// silent while the phone shows something else, back when the game is on the screen again
+const awake=()=>{if(C)document.hidden?C.suspend():C.resume()};
+document.addEventListener('visibilitychange',awake);addEventListener('pagehide',()=>C&&C.suspend());addEventListener('pageshow',awake);
+addEventListener('pointerdown',()=>{if(C&&C.state!='running')awake()},true);
+export const state=()=>C?C.state:'off';
