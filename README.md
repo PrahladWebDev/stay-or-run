@@ -2,10 +2,8 @@
 
 A cartoon 3D game for the browser. You land on an island and have 60 seconds to look around. Go close to things to collect clues, then choose: **stay** or **run**.
 
-A beautiful island can be deadly and a scary one can be safe, so read the clues before you choose.
-
 - 24 islands, each with its own look and two animated endings
-- A clue notebook, and a short explanation of the right answer after every island
+- A clue notebook
 - 3 hearts: a wrong choice costs one
 - Works on phones (joystick) and computers (W A S D or arrow keys)
 - No login and no server. The best score is saved in the browser
@@ -27,10 +25,6 @@ npx serve public
 | `public/kit.js`, `public/lib.js` | Shared 3D shapes, cartoon shading and island helpers |
 | `public/hero.js` | The player and other people |
 | `public/sound.js` | All sounds, made in code |
-| Other `public/*.js` files | Mostly one file per island, such as `tide.js` or `hotel.js` |
-
-## Add an island
-
-Copy an island file such as `public/tide.js`, change it, import it in `public/game.js`, add it to the `ISL` list, and write its reason in `WHY`.
+| Other `public/*.js` files | Mostly one file per island |
 
 Built with [Three.js](https://threejs.org) (MIT licence).
