@@ -10,10 +10,10 @@ A cartoon 3D game for the browser. You land on an island and have 60 seconds to 
 
 ## Run it
 
-There is nothing to build. The game uses JavaScript modules, so open it through a local server, not by double-clicking the file:
+There is nothing to build. The game uses JavaScript modules, so start it like this and open `http://localhost:5181`:
 
 ```
-npx serve public
+npm start
 ```
 
 ## Files
@@ -26,5 +26,7 @@ npx serve public
 | `public/hero.js` | The player and other people |
 | `public/sound.js` | All sounds, made in code |
 | Other `public/*.js` files | Mostly one file per island |
+
+To put it on a server, see [DEPLOY.md](DEPLOY.md).
 
 Built with [Three.js](https://threejs.org) (MIT licence).

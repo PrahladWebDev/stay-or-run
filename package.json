@@ -1,0 +1,11 @@
+{
+  "name": "stay-or-run",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Can you survive this island? A static browser game",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs"
+  }
+}
