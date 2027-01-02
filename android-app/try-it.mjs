@@ -50,6 +50,9 @@ const back = () => sh('shell', 'input', 'keyevent', '4');
 check(await until('!!window.__g'), 'the game loaded');
 console.log(await ask(`JSON.stringify({address:location.href,online:navigator.onLine,size:[innerWidth,innerHeight,devicePixelRatio],top:getComputedStyle(document.documentElement).getPropertyValue('--t'),webview:navigator.userAgent})`));
 check(await ask(`document.fonts.ready.then(()=>document.fonts.check('20px "Titan One"')&&document.fonts.check('700 20px "Baloo 2"'))`), 'own fonts');
+console.log(await ask(`(()=>{const g=__g.R.getContext(),x=g.getExtension('WEBGL_debug_renderer_info');return JSON.stringify({gpu:x&&g.getParameter(x.UNMASKED_RENDERER_WEBGL),error:g.getError(),halfFloat:!!g.getExtension('EXT_color_buffer_half_float')||!!g.getExtension('EXT_color_buffer_float'),samples:g.getParameter(g.MAX_SAMPLES)})})()`));
+// is anything drawn? reads the middle of the picture right after drawing
+check(await ask(`(()=>{const g=__g.R.getContext(),p=new Uint8Array(4);__g.frame(.01);g.readPixels(g.drawingBufferWidth/2|0,g.drawingBufferHeight/2|0,1,1,g.RGBA,g.UNSIGNED_BYTE,p);return p[0]+p[1]+p[2]>30})()`), 'the 3D picture is drawn');
 picture('title');
 await tap('#all');
 check(await until(`!document.querySelector('#map').hidden`), 'All islands opens');
