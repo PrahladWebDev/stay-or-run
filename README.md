@@ -30,3 +30,7 @@ npm start
 To put it on a server, see [DEPLOY.md](DEPLOY.md).
 
 Built with [Three.js](https://threejs.org) (MIT licence).
+
+## Android app
+
+The app project, the test APK and the steps for Google Play are in [android-app](android-app/README.md).

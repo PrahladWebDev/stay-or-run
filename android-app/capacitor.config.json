@@ -1,0 +1,13 @@
+{
+  "appId": "in.prahladsingh.island",
+  "appName": "Survive Island",
+  "webDir": "www",
+  "backgroundColor": "#8fd0ee",
+  "zoomEnabled": false,
+  "loggingBehavior": "debug",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "island-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Puts the game from ../public into an Android app",
+  "type": "module",
+  "scripts": {
+    "sync": "node sync.mjs && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

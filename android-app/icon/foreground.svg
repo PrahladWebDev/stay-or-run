@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(21 34) scale(.9)">
+  <g stroke="#241a3a" stroke-width="10">
+    <!-- palm -->
+    <path d="M214 196c-2-26 0-46 12-68l18 7c-9 20-11 38-8 61z" fill="#b5793a"/>
+    <path d="M236 130c-22-26-52-28-74-8 22-4 30 2 40 14-20-4-36 6-42 26 20-16 48-22 76-32z" fill="#57b548"/>
+    <path d="M236 130c8-32 36-44 64-34-20 4-26 12-30 24 20-6 38 2 46 20-24-8-52-6-80-10z" fill="#57b548"/>
+    <path d="M236 130c20 0 40 14 42 42-12-16-22-20-34-20z" fill="#3f9b3c"/>
+    <path d="M236 130c-22 6-34 22-32 46 8-16 16-22 28-26z" fill="#3f9b3c"/>
+    <!-- the island -->
+    <path d="M92 292c2-62 54-104 124-104s122 42 124 104z" fill="#ffd98a"/>
+  </g>
+  <path d="M104 262c10-40 52-69 112-69s102 29 112 69c-14-10-26 6-40 0s-22 8-38 2-24 8-38 2-24 6-36 0-24 6-36-2-22 8-36-2z" fill="#8fd863"/>
+  <!-- eyes -->
+  <g stroke="#241a3a" stroke-width="9">
+    <ellipse cx="172" cy="262" rx="32" ry="36" fill="#fff"/>
+    <ellipse cx="260" cy="262" rx="32" ry="36" fill="#fff"/>
+  </g>
+  <g fill="#241a3a"><circle cx="180" cy="266" r="16"/><circle cx="252" cy="266" r="16"/></g>
+  <g fill="#fff"><circle cx="186" cy="259" r="5.500"/><circle cx="258" cy="259" r="5.500"/></g>
+  </g>
+  <!-- sea in front -->
+  <path d="M-20 290q26-20 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0v170H-20z" fill="#2fb6d6" stroke="#241a3a" stroke-width="9"/>
+  <path d="M132 326q18-12 36 0t36 0M244 340q18-12 36 0t36 0" fill="none" stroke="#a8ecf2" stroke-width="9"/>
+</svg>
