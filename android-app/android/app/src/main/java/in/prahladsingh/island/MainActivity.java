@@ -1,8 +1,11 @@
 package in.prahladsingh.island;
 
+import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -12,6 +15,11 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // The start screen stays until its one second animation is over. The game loads behind it meanwhile.
+        SplashScreen splash = SplashScreen.installSplashScreen(this);
+        long until = SystemClock.uptimeMillis() + (Build.VERSION.SDK_INT >= 31 && savedInstanceState == null ? 1000 : 0);
+        splash.setKeepOnScreenCondition(() -> SystemClock.uptimeMillis() < until);
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         fullScreen();

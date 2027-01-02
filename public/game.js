@@ -205,7 +205,7 @@ function frame(dt){if(fl>0){fl-=dt;hemi.intensity=fl>0?3.4:1.7}uT.value+=dt;g.t+
  const sh=STILL?0:g.shake*(cp.distanceTo(ct)*.02+.1),q=uT.value*31;cam.position.set(cp.x+Math.sin(q)*sh,cp.y+Math.sin(q*1.3+1)*sh,cp.z+Math.cos(q*.9)*sh);if(cam.position.y<.7)cam.position.y=.7;cam.lookAt(ct);skyM.position.copy(cam.position);skyM.scale.setScalar(1500);clouds.rotation.y=uT.value*.003;
  sun.target.position.set(0,0,10);sun.position.copy(su.d.value).multiplyScalar(210).add(sun.target.position);
  R.setRenderTarget(rt);R.clear();R.render(S,cam);R.setRenderTarget(null);R.clear();R.render(SP,cam)}
-pick(ISL.find(l=>!(save.v||{})[l.id])||green);$('#load').remove();
+pick(ISL.find(l=>!(save.v||{})[l.id])||green);$('#load').classList.add('off');setTimeout(()=>$('#load').remove(),400);
 let last=0;function loop(n){requestAnimationFrame(loop);const d=(n-last)/1000;last=n;if(d>.5)return;frame(Math.min(d,.05));if(d>.03)slow++;else slow=Math.max(0,slow-2);if(slow>45&&pr>.9){pr=Math.max(.9,pr*.84);slow=0;size()}}
 // the back button of the Android app: one step back in the game. false: nothing left to close, so the app may go away
 window.gameBack=()=>{if(!$('#map').hidden){map(false);return true}if(g.mode=='title')return false;SND.click();if(g.over){g.over=false;g.streak=0;g.hearts=3;g.done.clear()}say('');pick(L);return true};

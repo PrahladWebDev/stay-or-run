@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The start screen: the island comes up out of the sea and blinks. Android allows one second. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="288dp" android:height="288dp" android:viewportWidth="432" android:viewportHeight="432">
+            <path android:pathData="M0 0h432v432H0z" android:fillColor="#ffd66b" />
+            <path android:pathData="M66,214a150,150 0 1,0 300,0a150,150 0 1,0 -300,0z" android:fillColor="#ffe59a" />
+            <path android:pathData="M112,214a104,104 0 1,0 208,0a104,104 0 1,0 -208,0z" android:fillColor="#fff3c9" />
+            <path android:pathData="M0 262h432v170H0z" android:fillColor="#1f9fc4" />
+            <path android:pathData="M0 262h432v9H0z" android:fillColor="#241a3a" />
+            <group android:name="island" android:translateY="200">
+                <group android:translateX="21" android:translateY="34" android:scaleX=".9" android:scaleY=".9">
+                    <path android:pathData="M214 196c-2-26 0-46 12-68l18 7c-9 20-11 38-8 61z" android:fillColor="#b5793a" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M236 130c-22-26-52-28-74-8 22-4 30 2 40 14-20-4-36 6-42 26 20-16 48-22 76-32z" android:fillColor="#57b548" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M236 130c8-32 36-44 64-34-20 4-26 12-30 24 20-6 38 2 46 20-24-8-52-6-80-10z" android:fillColor="#57b548" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M236 130c20 0 40 14 42 42-12-16-22-20-34-20z" android:fillColor="#3f9b3c" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M236 130c-22 6-34 22-32 46 8-16 16-22 28-26z" android:fillColor="#3f9b3c" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M92 292c2-62 54-104 124-104s122 42 124 104z" android:fillColor="#ffd98a" android:strokeColor="#241a3a" android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                    <path android:pathData="M104 262c10-40 52-69 112-69s102 29 112 69c-14-10-26 6-40 0s-22 8-38 2-24 8-38 2-24 6-36 0-24 6-36-2-22 8-36-2z" android:fillColor="#8fd863" />
+                    <group android:name="eyes" android:pivotX="216" android:pivotY="262">
+                        <path android:pathData="M140,262a32,36 0 1,0 64,0a32,36 0 1,0 -64,0z" android:fillColor="#ffffff" android:strokeColor="#241a3a" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                        <path android:pathData="M228,262a32,36 0 1,0 64,0a32,36 0 1,0 -64,0z" android:fillColor="#ffffff" android:strokeColor="#241a3a" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                        <path android:pathData="M164,266a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z" android:fillColor="#241a3a" />
+                        <path android:pathData="M236,266a16,16 0 1,0 32,0a16,16 0 1,0 -32,0z" android:fillColor="#241a3a" />
+                        <path android:pathData="M180.5,259a5.5,5.5 0 1,0 11.0,0a5.5,5.5 0 1,0 -11.0,0z" android:fillColor="#ffffff" />
+                        <path android:pathData="M252.5,259a5.5,5.5 0 1,0 11.0,0a5.5,5.5 0 1,0 -11.0,0z" android:fillColor="#ffffff" />
+                    </group>
+                </group>
+            </group>
+            <group android:name="sea">
+                <path android:pathData="M-124 290q26-20 52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0t52 0v170H-124z" android:fillColor="#2fb6d6" android:strokeColor="#241a3a" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+                <path android:pathData="M-76 326q12-9 24 0t24 0M-24 346q12-9 24 0t24 0M28 326q12-9 24 0t24 0M80 346q12-9 24 0t24 0M132 326q12-9 24 0t24 0M184 346q12-9 24 0t24 0M236 326q12-9 24 0t24 0M288 346q12-9 24 0t24 0M340 326q12-9 24 0t24 0M392 346q12-9 24 0t24 0M444 326q12-9 24 0t24 0M496 346q12-9 24 0t24 0" android:strokeColor="#a8ecf2" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="island">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateY" android:valueFrom="200" android:valueTo="0" android:valueType="floatType" android:duration="620" android:interpolator="@android:anim/overshoot_interpolator" />
+        </aapt:attr>
+    </target>
+    <target android:name="eyes">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="1" android:valueTo="0.08" android:valueType="floatType" android:duration="90" android:startOffset="700" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.08" android:valueTo="1" android:valueType="floatType" android:duration="130" android:interpolator="@android:anim/accelerate_decelerate_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="sea">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="translateX" android:valueFrom="0" android:valueTo="40" android:valueType="floatType" android:duration="1000" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>
