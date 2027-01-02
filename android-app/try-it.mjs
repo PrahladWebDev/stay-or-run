@@ -16,24 +16,31 @@ const check = (ok, what) => { console.log(`${ok ? 'OK ' : 'BAD'} ${what}`); if (
 const inFront = () => /topResumedActivity.*/.exec(sh('shell', 'dumpsys', 'activity', 'activities').toString())?.[0] || '';
 
 picture('start');
-let page;
-for (let i = 0; i < 60 && !page; i++) {
-  await sleep(2);
-  try {
-    const pid = sh('shell', 'pidof', app).toString().trim();
-    sh('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
-    page = (await (await fetch('http://127.0.0.1:9333/json')).json()).find(p => p.type === 'page');
-  } catch { /* not ready yet */ }
+// the page inside the app answers over Chrome's debugging socket; if it restarts, connect again
+let ws, id = 0;
+const wait = new Map();
+async function connect() {
+  for (let i = 0; i < 60; i++) {
+    await sleep(2);
+    try {
+      const pid = sh('shell', 'pidof', app).toString().trim();
+      sh('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
+      const page = (await (await fetch('http://127.0.0.1:9333/json', { signal: AbortSignal.timeout(5000) })).json()).find(p => p.type === 'page');
+      if (!page) continue;
+      const w = new WebSocket(page.webSocketDebuggerUrl.replace(/\/\/[^/]*/, '//127.0.0.1:9333'));
+      await new Promise((ok, no) => { w.onopen = ok; w.onerror = no; });
+      w.onclose = e => { console.log(`the connection to the page closed (${e.code})`); ws = null; for (const r of wait.values()) r(null); wait.clear(); };
+      w.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.exceptionThrown') { console.log('ERROR', m.params.exceptionDetails.exception?.description?.slice(0, 400)); bad++; } wait.get(m.id)?.(m.result); wait.delete(m.id); };
+      ws = w; console.log('connected to', page.url);
+      send('Runtime.enable');
+      return;
+    } catch (e) { if (i % 10 === 9) console.log('still waiting for the page:', e.message); }
+  }
+  console.log('BAD the page never answered'); picture('nothing'); process.exit(1);
 }
-if (!page) { console.log('BAD the page never opened'); picture('nothing'); process.exit(1); }
-const ws = new WebSocket(page.webSocketDebuggerUrl), wait = new Map();
-await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
-ws.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.exceptionThrown') { console.log('ERROR', m.params.exceptionDetails.exception?.description?.slice(0, 400)); bad++; } wait.get(m.id)?.(m.result); };
-let id = 0;
-const send = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
-const ask = async js => (await send('Runtime.evaluate', { expression: js, returnByValue: true, awaitPromise: true }))?.result?.value;
-const until = async (js, s = 90) => { for (let i = 0; i < s; i++) { if (await ask(js)) return true; await sleep(1); } return false; };
-await send('Runtime.enable');
+const send = (method, params = {}) => new Promise(r => { const n = ++id; wait.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); setTimeout(() => { if (wait.delete(n)) r(null); }, 60000); });
+const ask = async js => { if (!ws) await connect(); return (await send('Runtime.evaluate', { expression: js, returnByValue: true, awaitPromise: true }))?.result?.value; };
+const until = async (js, s = 90) => { for (const end = Date.now() + s * 1000; Date.now() < end;) { if (await ask(js)) return true; await sleep(1); } return false; };
 const tap = async q => {
   const p = await ask(`(()=>{const r=document.querySelector('${q}').getBoundingClientRect(),d=devicePixelRatio;return [(r.left+r.width/2)*d,(r.top+r.height/2)*d].map(Math.round)})()`);
   sh('shell', 'input', 'tap', ...p.map(String));

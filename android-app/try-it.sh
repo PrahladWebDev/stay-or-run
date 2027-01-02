@@ -7,7 +7,8 @@ IMG="system-images;android-36;google_apis;x86_64"
 SDK=$ANDROID_HOME
 mkdir -p pictures "$HOME/avd"
 export ANDROID_AVD_HOME=$HOME/avd
-trap 'cp emulator.log pictures/ 2>/dev/null; tail -20 emulator.log || true' EXIT
+trap 'cp emulator.log pictures/ 2>/dev/null; "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -E "Capacitor|chromium|AndroidRuntime|lowmemorykiller|WebView|DEBUG  " | tail -45 | cut -c1-260 || true' EXIT
+sudo apt-get install -y imagemagick >/dev/null 2>&1 || true
 
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
