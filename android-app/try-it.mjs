@@ -43,7 +43,7 @@ const ask = async js => { if (!ws) await connect(); return (await send('Runtime.
 const until = async (js, s = 90) => { for (const end = Date.now() + s * 1000; Date.now() < end;) { if (await ask(js)) return true; await sleep(1); } return false; };
 const tap = async q => {
   const p = await ask(`(()=>{const r=document.querySelector('${q}').getBoundingClientRect(),d=devicePixelRatio;return [(r.left+r.width/2)*d,(r.top+r.height/2)*d].map(Math.round)})()`);
-  sh('shell', 'input', 'tap', ...p.map(String));
+  sh('shell', 'input', 'swipe', ...[...p, ...p, 150].map(String)); // a short press, like a finger
 };
 const back = () => sh('shell', 'input', 'keyevent', '4');
 
@@ -54,6 +54,8 @@ console.log(await ask(`(()=>{const g=__g.R.getContext(),x=g.getExtension('WEBGL_
 // is anything drawn? reads the middle of the picture right after drawing
 check(await ask(`(()=>{const g=__g.R.getContext(),p=new Uint8Array(4);__g.frame(.01);g.readPixels(g.drawingBufferWidth/2|0,g.drawingBufferHeight/2|0,1,1,g.RGBA,g.UNSIGNED_BYTE,p);return p[0]+p[1]+p[2]>30})()`), 'the 3D picture is drawn');
 picture('title');
+// this phone has no graphics chip, so it draws a smaller picture from here on
+console.log('pictures per second:', await ask(`(async()=>{__g.R.setPixelRatio(.35);let n=0;const t=performance.now();while(performance.now()-t<5000){await new Promise(requestAnimationFrame);n++}return n/5})()`));
 await tap('#all');
 check(await until(`!document.querySelector('#map').hidden`), 'All islands opens');
 await sleep(4); picture('all-islands');
