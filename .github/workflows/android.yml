@@ -108,6 +108,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: test-apk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Start a test phone and play
         run: bash android-app/try-it.sh island-test.apk
       - if: always()

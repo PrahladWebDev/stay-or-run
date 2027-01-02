@@ -21,24 +21,7 @@ for _ in $(seq 100); do [ "$("$adb" shell getprop sys.boot_completed 2>/dev/null
 "$adb" shell cmd connectivity airplane-mode enable || true
 "$adb" install "$APK"
 "$adb" logcat -c
-shot() { "$adb" exec-out screencap -p > "pictures/$1.png"; echo "picture $1, app process: $("$adb" shell pidof $APP || echo gone)"; }
-focus() { "$adb" shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" || true; }
-
 "$adb" shell am start -n "$APP/in.prahladsingh.island.MainActivity"
-sleep 2; shot 1-start
-sleep 45; shot 2-title
-read -r W H < <("$adb" shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr x ' ')
-echo "screen $W x $H"
-"$adb" shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 && "$adb" pull /sdcard/u.xml pictures/u.xml >/dev/null || true
-tap() { # by the text on the button
-  local b; b=$("$adb" exec-out cat /sdcard/u.xml | tr '>' '\n' | grep -m1 -E "(text|content-desc)=\"$1\"" | grep -oE '\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tr -c '0-9\n' ' ') || true
-  if [ -n "$b" ]; then set -- $b; "$adb" shell input tap $((($1 + $3) / 2)) $((($2 + $4) / 2)); echo "tapped"; else echo "no button $1"; "$adb" shell input tap "$2" "$3"; fi
-}
-tap "All islands" $((W / 4)) $((H * 82 / 100)); sleep 8; shot 3-all-islands
-"$adb" shell input keyevent 4; sleep 5; shot 4-back-closes-list; focus
-tap "Play" $((W * 3 / 4)) $((H * 82 / 100)); sleep 20; shot 5-playing
-"$adb" shell input swipe $((W / 4)) $((H * 70 / 100)) $((W / 4)) $((H * 60 / 100)) 2500; sleep 4; shot 6-walked
-"$adb" shell input keyevent 4; sleep 6; shot 7-back-to-title; focus
-"$adb" shell input keyevent 4; sleep 4; shot 8-back-leaves-app; focus
+node android-app/try-it.mjs "$adb" "$APP"
 "$adb" logcat -d | grep -E "Capacitor|chromium|AndroidRuntime" | tail -60 > pictures/log.txt || true
 if "$adb" logcat -d | grep -q "FATAL EXCEPTION"; then echo "The app crashed"; "$adb" logcat -d | grep -A25 "FATAL EXCEPTION" | head -40; exit 1; fi
