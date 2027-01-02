@@ -208,5 +208,5 @@ function frame(dt){if(fl>0){fl-=dt;hemi.intensity=fl>0?3.4:1.7}uT.value+=dt;g.t+
 pick(ISL.find(l=>!(save.v||{})[l.id])||green);$('#load').remove();
 let last=0;function loop(n){requestAnimationFrame(loop);const d=(n-last)/1000;last=n;if(d>.5)return;frame(Math.min(d,.05));if(d>.03)slow++;else slow=Math.max(0,slow-2);if(slow>45&&pr>.9){pr=Math.max(.9,pr*.84);slow=0;size()}}
 // the back button of the Android app: one step back in the game. false: nothing left to close, so the app may go away
-window.gameBack=()=>{if(!$('#map').hidden){map(false);return true}if(g.mode=='title')return false;SND.click();if(g.over){g.over=false;g.streak=0;g.hearts=3;g.done.clear()}pick(L);return true};
+window.gameBack=()=>{if(!$('#map').hidden){map(false);return true}if(g.mode=='title')return false;SND.click();if(g.over){g.over=false;g.streak=0;g.hearts=3;g.done.clear()}say('');pick(L);return true};
 window.__g={ISL,pick,hat,mouth,black,g,frame,W,G,cam,V,P,cut,snd:SND,R,choose,go,round,save};if(!window.__stop)requestAnimationFrame(n=>{last=n;loop(n)});
