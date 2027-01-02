@@ -5,7 +5,9 @@ APK=$1
 APP=in.prahladsingh.island.test
 IMG="system-images;android-36;google_apis;x86_64"
 SDK=$ANDROID_HOME
-mkdir -p pictures
+mkdir -p pictures "$HOME/avd"
+export ANDROID_AVD_HOME=$HOME/avd
+trap 'cp emulator.log pictures/ 2>/dev/null; tail -20 emulator.log || true' EXIT
 
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
